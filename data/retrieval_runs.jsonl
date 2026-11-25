@@ -1,0 +1,10 @@
+{"id": "q1", "query": "how to reset password", "relevant": ["d1", "d4"], "runs": {"bm25": ["d4", "d2", "d1", "d7", "d9"], "hybrid": ["d1", "d4", "d3", "d2", "d8"]}}
+{"id": "q2", "query": "gpu hours per project", "relevant": ["d5"], "runs": {"bm25": ["d6", "d5", "d2", "d3", "d1"], "hybrid": ["d5", "d6", "d1", "d2", "d3"]}}
+{"id": "q3", "query": "color printing cost", "relevant": ["d8"], "runs": {"bm25": ["d8", "d9", "d2", "d1", "d3"], "hybrid": ["d8", "d2", "d9", "d1", "d3"]}}
+{"id": "q4", "query": "trash retention policy", "relevant": ["d3", "d2"], "runs": {"bm25": ["d7", "d9", "d3", "d1", "d2"], "hybrid": ["d3", "d2", "d7", "d9", "d1"]}}
+{"id": "q5", "query": "lost phone two factor", "relevant": ["d4"], "runs": {"bm25": ["d1", "d2", "d3", "d6", "d4"], "hybrid": ["d4", "d1", "d2", "d3", "d6"]}}
+{"id": "q6", "query": "jupyter session limit", "relevant": ["d6"], "runs": {"bm25": ["d6", "d5", "d1", "d2", "d3"], "hybrid": ["d6", "d5", "d1", "d2", "d3"]}}
+{"id": "q7", "query": "extra storage price", "relevant": ["d9", "d2"], "runs": {"bm25": ["d2", "d1", "d3", "d4", "d9"], "hybrid": ["d9", "d2", "d1", "d3", "d4"]}}
+{"id": "q8", "query": "alumni file access", "relevant": ["d1"], "runs": {"bm25": ["d3", "d2", "d4", "d5", "d6"], "hybrid": ["d1", "d3", "d2", "d4", "d5"]}}
+{"id": "q9", "query": "shared vs dedicated nodes", "relevant": ["d6", "d10"], "runs": {"bm25": ["d5", "d6", "d1", "d2", "d3"], "hybrid": ["d10", "d6", "d5", "d1", "d2"]}}
+{"id": "q10", "query": "upload size limit", "relevant": ["d2"], "runs": {"bm25": ["d2", "d3", "d1", "d4", "d5"], "hybrid": ["d3", "d2", "d1", "d4", "d5"]}}

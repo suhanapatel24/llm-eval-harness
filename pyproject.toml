@@ -1,0 +1,22 @@
+[project]
+name = "llm-eval-harness"
+version = "0.1.0"
+description = "Detect position and verbosity bias in LLM-as-a-judge evaluation and score RAG retrieval"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Suhana Patel" }]
+dependencies = []
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.40", "openai>=1.40"]
+
+[tool.setuptools]
+packages = ["evalharness"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
