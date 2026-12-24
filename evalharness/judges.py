@@ -111,7 +111,6 @@ class BiasedJudge:
 class LLMJudge:  # pragma: no cover - needs network + API key
     def __init__(self, provider: str = "anthropic", model: str | None = None) -> None:
         self.provider = provider
-        self.name = f"llm:{provider}"
         if provider == "anthropic":
             import anthropic
 
@@ -122,6 +121,7 @@ class LLMJudge:  # pragma: no cover - needs network + API key
 
             self._client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
             self.model = model or "gpt-4o-mini"
+        self.name = f"llm:{self.model}"
 
     def compare(self, question, answer_a, answer_b, key_facts=()) -> Verdict:
         prompt = JUDGE_PROMPT.format(question=question, answer_a=answer_a, answer_b=answer_b)
@@ -130,7 +130,7 @@ class LLMJudge:  # pragma: no cover - needs network + API key
                                                messages=[{"role": "user", "content": prompt}])
             text = msg.content[0].text
         else:
-            resp = self._client.chat.completions.create(model=self.model,
+            resp = self._client.chat.completions.create(model=self.model, temperature=0, seed=0, max_tokens=400,
                                                         messages=[{"role": "user", "content": prompt}])
             text = resp.choices[0].message.content or ""
         match = re.search(r"Verdict:\s*(A|B|tie)", text, re.IGNORECASE)

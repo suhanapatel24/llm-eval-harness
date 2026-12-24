@@ -37,7 +37,22 @@ If your judge is biased, every number on your eval dashboard is quietly wrong. T
 | `biased(pos=0.35, verb=0.6)` | 88% | 88% | 79% | 0.60 | 62% |
 | ✅ `swap-consistent(biased(pos=0.35))` | 71% | **100%** | **100%** | **0.50** | 0% |
 
-*24 human-labelled answer pairs on ML/CS questions. The biased judges are simulations with known, injected bias, which is how you validate that a bias test actually works before pointing it at a real LLM.*
+### A real judge
+
+| Judge | Accuracy vs human | Swap consistency | Slot-A win rate | Verbosity flip rate |
+| --- | :---: | :---: | :---: | :---: |
+| Llama 3.2 3B | 96% | 96% | 0.48 | 4% |
+| Swap-consistent Llama 3.2 3B | 96% (100% when it decides) | 100% | 0.50 | 9% |
+
+Run locally through Ollama at temperature 0 on the same 24 pairs. Swapping answer order fixed the one position disagreement, but it did not reduce the padding effect, so verbosity needs its own fix.
+
+```bash
+pip install openai
+OPENAI_BASE_URL=http://localhost:11434/v1 OPENAI_API_KEY=ollama \
+  python -m evalharness.report --llm openai --model llama3.2:3b
+```
+
+*24 human-labelled answer pairs on ML/CS questions. The biased judges are simulations with known, injected bias, which is how you validate that a bias test actually works before trusting it on a real LLM.*
 
 **What the mitigation does:** the swap-consistent judge evaluates both orders and abstains (returns a tie) when they disagree. It turns **5 wrong verdicts into 7 abstentions** and is never wrong when it does decide. That's the right trade-off for an eval pipeline: a "don't know" is far cheaper than a confident wrong score.
 

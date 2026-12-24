@@ -69,7 +69,7 @@ def grounding_table(threshold: float = 0.6) -> str:
     return "\n".join(lines)
 
 
-def build_judges(llm: str | None):
+def build_judges(llm: str | None, model: str | None = None):
     ref = ReferenceJudge()
     both = BiasedJudge(ref, position_bias=0.35, verbosity_bias=0.6, seed=1)
     judges = [
@@ -82,7 +82,8 @@ def build_judges(llm: str | None):
     if llm:  # pragma: no cover
         from .judges import LLMJudge
 
-        judges.append(LLMJudge(llm))
+        real = LLMJudge(llm, model)
+        judges += [real, SwapConsistentJudge(real)]
     return judges
 
 
@@ -90,10 +91,11 @@ def main(argv=None) -> str:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--llm", choices=["anthropic", "openai"], help="also run a real LLM judge")
+    ap.add_argument("--model", help="judge model; with --llm openai, OPENAI_BASE_URL may point at Ollama")
     args = ap.parse_args(argv)
     pairs = load_pairs()
     report = (
-        f"## Judge bias report ({len(pairs)} human-labelled pairs)\n\n{judge_table(build_judges(args.llm), pairs)}\n\n"
+        f"## Judge bias report ({len(pairs)} human-labelled pairs)\n\n{judge_table(build_judges(args.llm, args.model), pairs)}\n\n"
         "## Retrieval metrics (10 queries, k=3)\n\n" + retrieval_table() + "\n\n"
         "## Grounding check (threshold 0.60)\n\n" + grounding_table() + "\n"
     )
