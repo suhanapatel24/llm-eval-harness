@@ -108,11 +108,12 @@ pip install pytest && pytest -q                         # 10 tests
 ```
 
 <details>
-<summary><b>Test a real LLM judge (Claude or GPT)</b></summary>
+<summary><b>Test a real LLM judge</b></summary>
 
 ```bash
 pip install anthropic            # or: pip install openai
 export ANTHROPIC_API_KEY=...     # never commit keys
+export ANTHROPIC_MODEL=...       # the model ID to judge with
 python -m evalharness.report --llm anthropic
 ```
 
@@ -171,7 +172,7 @@ llm-eval-harness/
 - [x] Position and verbosity bias tests
 - [x] Swap-consistency mitigation
 - [x] Retrieval metrics + grounding proxy
-- [ ] Run the full suite against Claude and GPT judges and publish the comparison
+- [ ] Run the full suite against hosted judge models and publish the comparison
 - [ ] Self-preference bias test (judge rates its own model's answers)
 - [ ] NLI-based grounding score
 - [ ] Bootstrap confidence intervals for every metric

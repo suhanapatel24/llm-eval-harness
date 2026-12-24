@@ -115,7 +115,7 @@ class LLMJudge:  # pragma: no cover - needs network + API key
             import anthropic
 
             self._client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
-            self.model = model or "claude-haiku-4-5"
+            self.model = model or os.environ["ANTHROPIC_MODEL"]
         else:
             from openai import OpenAI
 
